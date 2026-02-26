@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie</title>
+    <meta name="description"
+        content="A premium grocery hauls and meal planning app for busy planners. Paste lists, auto-categorize, and save meals.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Food Planning</h1>
+            <p class="subtitle">In & Out</p>
+        </header>
+
+        <div class="theme-picker">
+            <button id="theme-fab" class="theme-fab" title="Switch Theme">🎨</button>
+            <div id="theme-menu" class="theme-menu hidden">
+                <button class="theme-btn active" data-theme="default">Hunter & Orange</button>
+                <button class="theme-btn" data-theme="slate">Slate</button>
+                <button class="theme-btn" data-theme="sky">Vintage Kodak</button>
+                <div style="border-top: 1px solid var(--border); margin-top: 0.5rem; padding-top: 0.5rem;">
+                    <button id="open-custom-theme-btn" class="theme-btn"
+                        style="color: var(--primary); font-weight: 900;">Color
+                        Mixer</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Theme Mixer (Modal-like) -->
+        <div id="custom-theme-modal" class="modal hidden">
+            <div class="modal-content card" style="max-width: 400px;">
+                <header class="modal-header">
+                    <h2>Color Mixer</h2>
+                    <button id="close-custom-modal" class="close-btn">&times;</button>
+                </header>
+                <div class="modal-body" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div class="color-field">
+                        <label>Base Color (BG)</label>
+                        <input type="color" id="color-bg" value="#0b1a0e">
+                    </div>
+                    <div class="color-field">
+                        <label>Accent Color</label>
+                        <input type="color" id="color-primary" value="#ff6b00">
+                    </div>
+                    <div class="modal-actions" style="margin-top: 1rem;">
+                        <button id="save-custom-theme-btn" class="btn-primary">Save Mix</button>
+                        <button id="reset-custom-theme-btn" class="btn-primary"
+                            style="background: transparent; color: var(--text-main); border: 1px solid var(--border);">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav id="app-tabs" class="tabs">
+            <button class="tab-btn active" data-tab="grocery">Grocery Haul</button>
+            <button class="tab-btn" data-tab="meals">Meal Ideas</button>
+            <button class="tab-btn" data-tab="restaurants">Restaurants</button>
+        </nav>
+
+        <!-- Grocery View -->
+        <main id="grocery-view" class="view">
+            <div class="card">
+                <textarea id="list-input"
+                    placeholder="Paste your list here... (e.g. Milk, Spinach, Frozen Pizza, Eggs, Apples)"></textarea>
+                <button id="process-btn" class="btn-primary">Organize My Haul</button>
+            </div>
+
+            <div id="category-grid" class="category-grid">
+                <!-- Categories will appear here -->
+            </div>
+        </main>
+
+        <!-- Meals View -->
+        <section id="meals-view" class="view hidden">
+            <div class="card">
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                    <input type="text" id="meal-input" placeholder="Enter a meal idea..."
+                        style="flex: 1; padding: 0.8rem; border: 2px solid var(--border); font-family: var(--font);">
+                    <button id="save-meal-btn" class="btn-primary" style="width: auto; padding: 0.8rem 1.5rem;">Save
+                        Meal</button>
+                </div>
+                <div id="meal-list" class="meal-list">
+                    <!-- Saved meals will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Restaurants View -->
+        <section id="restaurants-view" class="view hidden">
+            <div class="card">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <input type="text" id="restaurant-name-input" placeholder="Restaurant Name"
+                        style="width: 100%; padding: 1rem; border: 1px solid var(--border); font-family: var(--font); outline: none;">
+                    <input type="text" id="restaurant-dish-input" placeholder="Dish to try"
+                        style="width: 100%; padding: 1rem; border: 1px solid var(--border); font-family: var(--font); outline: none;">
+                </div>
+                <button id="add-restaurant-btn" class="btn-primary">Add to Wishlist</button>
+            </div>
+
+            <div id="restaurant-list" class="meal-list">
+                <!-- User's restaurant wishlist will appear here -->
+            </div>
+        </section>
+
+        <!-- Meal Editor Modal -->
+        <div id="meal-modal" class="modal hidden">
+            <div class="modal-content card">
+                <header class="modal-header">
+                    <h2 id="modal-meal-name">Meal Ingredients</h2>
+                    <button id="close-modal" class="close-btn">&times;</button>
+                </header>
+                <div class="modal-body">
+                    <label for="meal-ingredients-input">Ingredients (one per line or comma-separated):</label>
+                    <textarea id="meal-ingredients-input"
+                        placeholder="e.g. Beef, Tortillas, Onion, Cilantro..."></textarea>
+                    <div class="modal-actions">
+                        <button id="make-list-btn" class="btn-primary"
+                            style="background: var(--text-main); color: var(--bg-color);">Make a List</button>
+                        <button id="add-to-haul-btn" class="btn-primary"
+                            style="background: var(--text-main); color: var(--bg-color);">Add to Haul</button>
+                    </div>
+                    <div class="modal-actions" style="grid-template-columns: 1fr; margin-top: 1rem;">
+                        <button id="save-ingredients-btn" class="btn-primary"
+                            style="background: var(--primary); color: white;">Save Ingredients</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
